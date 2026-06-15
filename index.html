@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>🚀 Projeto Futuro 1.0</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="container" id="tela0">
+
+  <h1>🚀 Projeto Futuro</h1>
+
+  <p class="subtitulo">Como gostaria de ser chamado?</p>
+
+  <input type="text" id="nomeUsuario" placeholder="Ex: Gean">
+
+  <button onclick="entrarSistema()">Entrar</button>
+
+</div>
+
+<!-- ================= TELA 1 ================= -->
+<div class="container" id="tela1" style="display:none;">
+
+  <h1>🚀 Projeto Futuro</h1>
+
+  <p class="subtitulo">Escolha quem irá acompanhar sua jornada.</p>
+
+  <div class="avatares">
+
+    <div class="avatar" onclick="selecionarAvatar('🤖 Robô')">🤖 <span>Robô</span></div>
+    <div class="avatar" onclick="selecionarAvatar('🦉 Coruja')">🦉 <span>Coruja</span></div>
+    <div class="avatar" onclick="selecionarAvatar('🧔 Mentor')">🧔 <span>Mentor</span></div>
+    <div class="avatar" onclick="selecionarAvatar('🐺 Estrategista')">🐺 <span>Estrategista</span></div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Companheiro Escolhido</h2>
+    <p id="avatarEscolhido">Nenhum avatar selecionado.</p>
+
+    <h3>Escolha o estilo do mentor</h3>
+
+    <div class="estilos">
+      <div class="estilo" onclick="selecionarEstilo('😊 Motivador')">😊 Motivador</div>
+      <div class="estilo" onclick="selecionarEstilo('🎯 Realista')">🎯 Realista</div>
+    </div>
+
+    <p id="estiloEscolhido">Nenhum estilo selecionado.</p>
+
+    <button onclick="continuar()">Continuar →</button>
+
+  </div>
+</div>
+
+<!-- ================= TELA 2 (CORRIGIDA) ================= -->
+<div id="tela2" style="display:none;">
+
+  <h1>🎯 Projeto Futuro</h1>
+
+  <p class="subtitulo">Qual o tipo da sua meta?</p>
+
+  <div class="avatares">
+
+    <div class="avatar" onclick="selecionarObjetivo('💰 Financeira')">
+      💰 <span>Financeira</span>
+    </div>
+
+    <div class="avatar" onclick="selecionarObjetivo('📚 Estudos')">
+      📚 <span>Estudos</span>
+    </div>
+
+    <div class="avatar" onclick="selecionarObjetivo('🎯 Pessoal')">
+      🎯 <span>Pessoal</span>
+    </div>
+
+    <div class="avatar" onclick="selecionarObjetivo('🏠 Mudança')">
+      🏠 <span>Mudança</span>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Meta Escolhida</h2>
+    <p id="objetivoEscolhido">Nenhuma meta selecionada.</p>
+
+    <h3>Escolha um caminho dentro da sua meta</h3>
+
+    <div id="subcategoriasBox"></div>
+    <p id="subcategoriaEscolhida">Nenhuma subcategoria selecionada.</p>
+
+    <button onclick="voltarTela1()">← Voltar</button>
+    <button onclick="continuarObjetivo()">Próxima Etapa →</button>
+
+  </div>
+
+</div>
+
+<!-- ================= TELA 3 ================= -->
+<div id="tela3" style="display:none;">
+
+  <h1>📝 Sua Meta</h1>
+
+  <div class="card">
+
+    <h2>Descreva sua meta</h2>
+
+    <textarea id="descricaoMeta" rows="5"
+      placeholder="Ex: Quero entrar na faculdade de fisioterapia"
+      style="width:100%; border-radius:8px; padding:10px;">
+    </textarea>
+
+    <button onclick="voltarTela2()">← Voltar</button>
+    <button onclick="continuarDescricao()">Próxima Etapa →</button>
+
+  </div>
+
+</div>
+
+<!-- ================= TELA 4 ================= -->
+<div id="tela4" style="display:none;">
+
+  <h1>📅 Prazo da Meta</h1>
+
+  <div class="card">
+
+    <h2>Qual o prazo da sua meta?</h2>
+
+    <div class="estilos">
+
+      <div class="estilo" onclick="selecionarPrazo('Curto Prazo')">⚡ Curto Prazo</div>
+      <div class="estilo" onclick="selecionarPrazo('Médio Prazo')">📈 Médio Prazo</div>
+      <div class="estilo" onclick="selecionarPrazo('Longo Prazo')">🏆 Longo Prazo</div>
+
+    </div>
+
+    <p id="prazoEscolhido">Nenhum prazo selecionado.</p>
+
+    <button onclick="voltarTela3()">← Voltar</button>
+    <button onclick="continuarPrazo()">Próxima Etapa →</button>
+
+  </div>
+
+</div>
+
+<!-- ================= DIAGNÓSTICO ================= -->
+<div id="telaDiagnostico" style="display:none;">
+
+  <h1>📊 Diagnóstico Inteligente</h1>
+
+  <div class="card">
+
+    <h2>
+      Vamos entender sua situação atual
+    </h2>
+
+    <p>
+      🔒 Nenhuma informação é compartilhada.
+      Tudo fica apenas neste dispositivo.
+    </p>
+
+    <div id="diagnosticoDinamico">
+
+      <!-- Perguntas aparecem aqui -->
+
+    </div>
+
+    <button onclick="finalizarDiagnostico()">
+      Continuar →
+    </button>
+
+  </div>
+
+</div>
+
+    
+<!-- ================= TELA FINAL ================= -->
+<div id="tela5" style="display:none;">
+
+  <h1>🚀 Seu Plano Inicial</h1>
+
+  <div class="card">
+
+    <h2 id="nomeMentor">🤖 Mentor</h2>
+    <p id="falaMentor">Estou analisando sua jornada...</p>
+
+  </div>
+
+  <div class="card">
+
+    <div id="resultadoPlano"></div>
+
+    <button onclick="voltarTela4()">← Voltar</button>
+
+    <button onclick="reiniciarJornada()">
+      🔄 Reiniciar Jornada
+    </button>
+
+  </div>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
